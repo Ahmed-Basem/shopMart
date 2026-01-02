@@ -1,0 +1,18 @@
+"use server";
+import { getUserToken } from "@/app/Helper/getUserToken";
+import { WishListI } from "@/interfaces";
+
+export async function getWishlistAction() {
+  const token = await getUserToken();
+  const response = await fetch(
+    "https://ecommerce.routemisr.com/api/v1/wishlist",
+    {
+      headers: {
+        token: token!,
+      },
+    }
+  );
+
+  const data: WishListI = await response.json();
+  return data;
+}
